@@ -12,6 +12,9 @@ jobs:
       - name: Unzip the project
         run: unzip -q Vaani_Android_Wrapper.zip
 
+      - name: Enable AndroidX
+        run: echo "android.useAndroidX=true" >> vaani-android/gradle.properties
+
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
