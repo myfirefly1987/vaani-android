@@ -15,6 +15,9 @@ jobs:
       - name: Enable AndroidX
         run: echo "android.useAndroidX=true" >> vaani-android/gradle.properties
 
+      - name: Fix Kotlin package name
+        run: sed -i 's/^package in\.vaani\.translator/package `in`.vaani.translator/' vaani-android/app/src/main/java/in/vaani/translator/*.kt
+
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
