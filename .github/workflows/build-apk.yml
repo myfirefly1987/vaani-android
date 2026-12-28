@@ -18,6 +18,18 @@ jobs:
       - name: Fix Kotlin package name
         run: sed -i 's/^package in\.vaani\.translator/package `in`.vaani.translator/' vaani-android/app/src/main/java/in/vaani/translator/*.kt
 
+      - name: Pack the Whisper model into the APK
+        run: |
+          D=vaani-android/app/src/main/assets/whisper
+          B=https://huggingface.co/onnx-community/whisper-tiny/resolve/main
+          mkdir -p "$D/onnx"
+          for f in config.json generation_config.json tokenizer.json tokenizer_config.json preprocessor_config.json vocab.json merges.txt added_tokens.json normalizer.json special_tokens_map.json; do
+            curl -fsSL "$B/$f" -o "$D/$f"
+          done
+          curl -fsSL "$B/onnx/encoder_model_quantized.onnx" -o "$D/onnx/encoder_model_quantized.onnx"
+          curl -fsSL "$B/onnx/decoder_model_merged_quantized.onnx" -o "$D/onnx/decoder_model_merged_quantized.onnx"
+          du -sh "$D"
+
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
